@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipe Assist</title>
+<style>
+:root{--green:#315b43;--ink:#202820;--muted:#788179;--line:#e7ebe5;--bg:#f7f8f5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:1100px;margin:auto;min-height:100vh;display:grid;grid-template-columns:210px 1fr;background:#fff}
+aside{background:#fbfcfa;border-right:1px solid var(--line);padding:25px 16px}
+.brand{font-size:17px;font-weight:750;letter-spacing:-.5px;padding:0 10px 28px;display:flex;align-items:center;gap:9px}
+.mark{width:29px;height:29px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center}
+nav{display:grid;gap:5px}nav button{display:flex;align-items:center;gap:11px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:#667168;text-align:left;font-size:13px}nav button.active,nav button:hover{background:#eaf0e9;color:var(--green);font-weight:650}
+svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{min-width:0;padding:34px 38px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+h1{font-size:25px;letter-spacing:-.8px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:8px;background:var(--green);color:white;padding:10px 14px;font-weight:650;display:inline-flex;align-items:center;gap:7px}.btn svg{width:15px;height:15px}.btn.secondary{background:#eef2ed;color:var(--green)}
+.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-bottom:20px}.tabs button{padding:10px 13px;border:0;background:none;color:var(--muted);font-size:13px;border-bottom:2px solid transparent}.tabs button.active{color:var(--green);border-color:var(--green);font-weight:650}
+.toolbar{display:flex;gap:9px;margin-bottom:14px}.search{flex:1;position:relative}.search svg{position:absolute;left:11px;top:11px;color:#8b948c}.search input{padding-left:36px;width:100%}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#8ca58f}
+.recipe-list{display:grid;gap:8px}.recipe{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;border:1px solid var(--line);border-radius:10px}.recipe h3{font-size:13px;margin:0 0 4px}.recipe p{font-size:11px;color:var(--muted);margin:0}.recipe-actions{display:flex;gap:5px}.iconbtn{width:32px;height:32px;border:0;border-radius:7px;background:#f3f5f2;color:#667168;display:grid;place-items:center}.iconbtn:hover{background:#e8eee7;color:var(--green)}
+.panel{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:700px}.panel h2{font-size:15px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 17px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:650;color:#626d64}.field textarea{min-height:76px;resize:vertical}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.result{padding:15px;border:1px solid var(--line);border-radius:9px;margin-top:14px;background:#fcfdfb}.result h3{font-size:16px;margin:0 0 8px}.result p{font-size:12px;line-height:1.6;margin:5px 0}.muted{color:var(--muted)}.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.hidden{display:none!important}.modal-bg{position:fixed;inset:0;background:#17251d88;display:none;align-items:center;justify-content:center;padding:16px}.modal-bg.open{display:flex}.modal{width:min(620px,100%);background:white;border-radius:13px;padding:22px;max-height:92vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal-head h2{font-size:18px;margin:0}.close{border:0;background:#f1f3f0;border-radius:7px;width:30px;height:30px}
+@media(max-width:700px){.shell{display:block}aside{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{padding:0}nav{display:flex;gap:2px}nav button{padding:9px}nav button span{display:none}main{padding:24px 16px}header{align-items:flex-start;gap:12px}h1{font-size:22px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+ <div class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M12 14C5 14 4 8 4 5c5 0 8 2 8 9"/><path d="M12 17c0-6 3-9 8-10 0 5-2 9-8 10"/></svg></span>Recipe Assist</div>
+ <nav>
+  <button class="active" data-tab="recipes"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 5.5v12M8 7h8M8 11h7"/></svg><span>Recipes</span></button>
+  <button data-tab="labels"><svg viewBox="0 0 24 24"><path d="M20 13 13 20 3 10V3h7z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span>Labels</span></button>
+  <button data-tab="costs"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2"/></svg><span>Costing</span></button>
+ </nav>
+</aside>
+<main>
+<header><div><h1 id="heading">Recipes</h1><p id="description">Keep your recipes organised in one place.</p></div><button class="btn" id="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Add recipe</button></header>
+<section id="recipes">
+ <div class="toolbar"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="query" placeholder="Search recipes"></div><select id="filter"><option value="">All categories</option><option>Bakery</option><option>Meals</option><option>Sauces</option><option>Snacks</option><option>Desserts</option></select></div>
+ <div class="recipe-list" id="list"></div>
+</section>
+<section id="labels" class="hidden">
+ <div class="panel"><h2>Product label</h2><p class="sub">Choose a recipe to create a simple label preview.</p><div class="field"><label>Recipe</label><select id="labelSelect"></select></div><div id="labelResult" class="result muted">Select a recipe to preview its label.</div><div class="actions"><button class="btn secondary" id="copy">Copy text</button><button class="btn" id="print">Print</button></div></div>
+</section>
+<section id="costs" class="hidden">
+ <div class="panel"><h2>Recipe costing</h2><p class="sub">Work out ingredient cost and gross margin per unit.</p><div class="field"><label>Recipe</label><select id="costSelect"></select></div><div id="costResult" class="result muted">Select a recipe to view its costing.</div></div>
+</section>
+</main>
+</div>
+<div class="modal-bg" id="modal"><div class="modal">
+ <div class="modal-head"><h2 id="formTitle">Add recipe</h2><button class="close" id="close" aria-label="Close">×</button></div>
+ <form id="form"><div class="fields">
+  <div class="field"><label>Recipe name *</label><input id="name" required placeholder="e.g. Banana bread"></div>
+  <div class="field"><label>Category</label><select id="category"><option>Bakery</option><option>Meals</option><option>Sauces</option><option>Snacks</option><option>Desserts</option></select></div>
+  <div class="field"><label>Batch yield (units)</label><input id="yield" type="number" min="1" value="1"></div>
+  <div class="field"><label>Selling price per unit (R)</label><input id="price" type="number" min="0" step=".01" value="0"></div>
+  <div class="field full"><label>Ingredients</label><textarea id="ingredients" placeholder="List ingredients and quantities"></textarea></div>
+  <div class="field full"><label>Allergens</label><input id="allergens" placeholder="e.g. Wheat, Milk, Eggs"></div>
+  <div class="field full"><label>Method</label><textarea id="method" placeholder="Preparation steps (optional)"></textarea></div>
+  <div class="field"><label>Total ingredient cost per batch (R)</label><input id="cost" type="number" min="0" step=".01" value="0"></div>
+  <div class="field"><label>Storage notes</label><input id="storage" placeholder="e.g. Keep refrigerated"></div>
+ </div><div class="actions"><button type="button" class="btn secondary" id="cancel">Cancel</button><button class="btn">Save recipe</button></div></form>
+</div></div>
+<script>
+const starter=[
+{id:1,name:"Banana bread",category:"Bakery",yield:10,price:25,cost:95,ingredients:"Bananas, flour, sugar, eggs, butter",allergens:"Wheat, Eggs, Milk",method:"Mash bananas. Mix ingredients, pour into a loaf tin and bake until cooked through.",storage:"Store in an airtight container."},
+{id:2,name:"Tomato pasta sauce",category:"Sauces",yield:6,price:30,cost:72,ingredients:"Tomatoes, onion, garlic, olive oil, basil",allergens:"",method:"Cook onion and garlic, add tomatoes and simmer. Finish with basil.",storage:"Refrigerate promptly."}
+];
+let data=JSON.parse(localStorage.getItem("recipeAssistSimple"))||starter,editing=null;
+const $=id=>document.getElementById(id),cash=n=>"R"+Number(n||0).toFixed(2),safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function persist(){localStorage.setItem("recipeAssistSimple",JSON.stringify(data));render()}
+function render(){let q=$("query").value.toLowerCase(),f=$("filter").value,rows=data.filter(r=>(r.name+" "+r.category).toLowerCase().includes(q)&&(!f||r.category===f));$("list").innerHTML=rows.length?rows.map(r=>`<div class="recipe"><div><h3>${safe(r.name)}</h3><p>${safe(r.category)} · ${r.yield} units · ${cash(r.price)} / unit</p></div><div class="recipe-actions"><button class="iconbtn" title="Edit" onclick="edit(${r.id})"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/></svg></button><button class="iconbtn" title="Delete" onclick="removeRecipe(${r.id})"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button></div></div>`).join(""):'<div class="empty">No recipes found.</div>';
+["labelSelect","costSelect"].forEach(id=>{let old=$(id).value;$(id).innerHTML=data.map(r=>`<option value="${r.id}">${safe(r.name)}</option>`).join("");if(data.some(r=>String(r.id)===old))$(id).value=old});label();costing()}
+function openForm(r){editing=r?.id||null;$("formTitle").textContent=r?"Edit recipe":"Add recipe";$("form").reset();if(r){$("name").value=r.name;$("category").value=r.category;$("yield").value=r.yield;$("price").value=r.price;$("ingredients").value=r.ingredients;$("allergens").value=r.allergens;$("method").value=r.method;$("cost").value=r.cost;$("storage").value=r.storage}$("modal").classList.add("open")}
+function edit(id){openForm(data.find(r=>r.id===id))}
+function removeRecipe(id){if(confirm("Delete this recipe?")){data=data.filter(r=>r.id!==id);persist()}}
+function label(){let r=data.find(x=>String(x.id)===$("labelSelect").value);$("labelResult").innerHTML=r?`<h3>${safe(r.name)}</h3><p><b>Ingredients:</b> ${safe(r.ingredients||"Not entered")}</p><p><b>Allergens:</b> ${safe(r.allergens||"None listed — verify before use")}</p><p><b>Storage:</b> ${safe(r.storage||"Not specified")}</p><p><b>Net quantity:</b> ${r.yield} units</p><p><b>Price:</b> ${cash(r.price)}</p>`:"Select a recipe to preview its label."}
+function costing(){let r=data.find(x=>String(x.id)===$("costSelect").value);if(!r){$("costResult").textContent="Select a recipe to view its costing.";return}let unit=r.cost/(r.yield||1),food=r.price?unit/r.price*100:null,margin=r.price?(r.price-unit)/r.price*100:null;$("costResult").innerHTML=`<p>Batch ingredient cost <b style="float:right">${cash(r.cost)}</b></p><p>Batch yield <b style="float:right">${r.yield} units</b></p><p>Cost per unit <b style="float:right">${cash(unit)}</b></p><p>Selling price <b style="float:right">${cash(r.price)}</b></p><p>Gross profit per unit <b style="float:right">${cash(r.price-unit)}</b></p><p>Food cost <b style="float:right">${food===null?"—":food.toFixed(1)+"%"}</b></p><p>Gross margin <b style="float:right">${margin===null?"—":margin.toFixed(1)+"%"}</b></p><p class="muted">Excludes labour, packaging, overheads and tax.</p>`}
+function tab(name){["recipes","labels","costs"].forEach(x=>$(x).classList.toggle("hidden",x!==name));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));$("heading").textContent=({recipes:"Recipes",labels:"Product labels",costs:"Costing"})[name];$("description").textContent=({recipes:"Keep your recipes organised in one place.",labels:"Create a simple label from your recipe details.",costs:"Check ingredient cost, selling price and margin."})[name];$("add").classList.toggle("hidden",name!=="recipes")}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$("add").onclick=()=>openForm();$("close").onclick=$("cancel").onclick=()=>$("modal").classList.remove("open");$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};
+$("form").onsubmit=e=>{e.preventDefault();let r={id:editing||Date.now(),name:$("name").value.trim(),category:$("category").value,yield:Math.max(1,Number($("yield").value)||1),price:Number($("price").value)||0,ingredients:$("ingredients").value,allergens:$("allergens").value,method:$("method").value,cost:Number($("cost").value)||0,storage:$("storage").value};data=editing?data.map(x=>x.id===editing?r:x):[r,...data];$("modal").classList.remove("open");persist()};
+$("query").oninput=render;$("filter").onchange=render;$("labelSelect").onchange=label;$("costSelect").onchange=costing;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("labelResult").innerText)}catch(e){alert("Copy is not available in this browser.")}};
+$("print").onclick=()=>{let w=window.open("","_blank");w.document.write("<html><body style='font:14px Arial;padding:24px'>"+$("labelResult").innerHTML+"</body></html>");w.document.close();w.print()};
+render();
+</script>
+</body></html>
